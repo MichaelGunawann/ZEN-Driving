@@ -1,0 +1,81 @@
+{
+  "expo": {
+    "newArchEnabled": false,
+    "name": "ZEN Driving",
+    "slug": "zen-driving",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "imageContentFit": "contain",
+      "backgroundColor": "#00E676"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "fonts": [
+      "./assets/fonts/Audiowide-Regular.ttf"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.zendriving.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "ZEN Driving needs your location to track your drive.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "ZEN Driving needs background location to monitor your drive.",
+        "NSMotionUsageDescription": "ZEN Driving uses motion sensors to detect driving behaviour.",
+        "NSContactsUsageDescription": "ZEN Driving needs access to contacts so you can set emergency contacts."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#00E676"
+      },
+      "package": "com.zendriving.app",
+      "googleServicesFile": "./google-services.json",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyAchrVFHqvQ31O_fymphUUM7D16mAIRjs4"
+        }
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "ACTIVITY_RECOGNITION",
+        "READ_CONTACTS",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.READ_CONTACTS",
+        "android.permission.WRITE_CONTACTS"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "@react-native-firebase/app",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow ZEN Driving to use your location."
+        }
+      ],
+      "expo-sensors",
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Allow ZEN Driving to access your contacts for emergency settings."
+        }
+      ],
+      "expo-screen-orientation"
+    ],
+    "scheme": "zen-driving",
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "7081e591-dd3e-423f-b1ef-115cc521bc5e"
+      }
+    }
+  }
+}
