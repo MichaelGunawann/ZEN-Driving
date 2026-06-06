@@ -1,21 +1,20 @@
 {
   "project_info": {
-    "project_number": "56807564394",
-    "project_id": "zen-driving",
-    "storage_bucket": "zen-driving.firebasestorage.app"
+    "project_number": "YOUR_FIREBASE_PROJECT_NUMBER",
+    "project_id": "your-firebase-project-id",
+    "storage_bucket": "your-firebase-project-id.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:56807564394:android:0a91d23153ff283157d613",
+        "mobilesdk_app_id": "YOUR_ANDROID_FIREBASE_APP_ID",
         "android_client_info": {
           "package_name": "com.zendriving.app"
         }
       },
-      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCUJzhLbn2jIftbT931vkW6MSrGe2vh94E"
+          "current_key": "YOUR_FIREBASE_ANDROID_API_KEY"
         }
       ],
       "services": {

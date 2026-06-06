@@ -1,6 +1,40 @@
 node_modules/
 .expo/
+.codex/
+.expo-codex-home/
+.expo-export-*/
+.gradle-codex*/
+.gradle-install/
+.gradle-local-maven/
+.npm-codex-cache/
 android/
 ios/
+
+# Local browser profiles and machine-specific app data
+edgeprofile/
+.chrome-profile/
+.localappdata/
+localappdata/
+appdata/
+.appdata/
+
+# Generated build/test artifacts
+dist/
+.tmp-build/
+.apk-ref*/
+.apkfix_update/
+.dexcheck*/
+*.apk
+*.aab
+
+# Local secrets and Firebase config copies
+google-services.json
+android/app/google-services.json
 *.jks
 *.keystore
+
+# Runtime logs
+crash_log.txt
+full_log.txt
+startup_log*.txt
+*.log
