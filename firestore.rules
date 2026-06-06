@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function friendshipListPatchOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'friends',
+        'incomingFriendRequests',
+        'outgoingFriendRequests',
+        'friendRequestProfiles',
+        'friendRequestDecisions',
+        'updatedAt'
+      ]);
+    }
+
+    function isFriendRequestParticipant() {
+      return signedIn()
+        && (resource.data.requesterUid == request.auth.uid
+          || resource.data.targetUid == request.auth.uid);
+    }
+
+    function friendRequestIdentityUnchanged() {
+      return request.resource.data.requesterUid == resource.data.requesterUid
+        && request.resource.data.targetUid == resource.data.targetUid
+        && request.resource.data.requester == resource.data.requester
+        && request.resource.data.target == resource.data.target
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    function friendRequestStatusPatchOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'status',
+        'acceptedAt',
+        'updatedAt'
+      ]);
+    }
+
+    function targetCanResolveFriendRequest() {
+      return resource.data.status == 'pending'
+        && request.auth.uid == resource.data.targetUid
+        && (request.resource.data.status == 'accepted'
+          || request.resource.data.status == 'declined');
+    }
+
+    function requesterCanCancelFriendRequest() {
+      return resource.data.status == 'pending'
+        && request.auth.uid == resource.data.requesterUid
+        && request.resource.data.status == 'cancelled';
+    }
+
+    function participantCanRemoveFriendRequest() {
+      return resource.data.status == 'accepted'
+        && isFriendRequestParticipant()
+        && request.resource.data.status == 'removed';
+    }
+
+    match /users/{uid} {
+      allow create: if isSelf(uid);
+      allow read: if signedIn();
+      allow update: if isSelf(uid);
+      allow delete: if false;
+
+      match /drives/{driveId} {
+        allow read: if isSelf(uid);
+        allow write: if isSelf(uid);
+      }
+
+      match /{subdocument=**} {
+        allow read, write: if isSelf(uid);
+      }
+    }
+
+    match /friendRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.targetUid is string
+        && request.resource.data.status == 'pending';
+
+      allow read: if signedIn()
+        && (resource.data.requesterUid == request.auth.uid
+          || resource.data.targetUid == request.auth.uid);
+
+      allow update: if isFriendRequestParticipant()
+        && friendRequestIdentityUnchanged()
+        && friendRequestStatusPatchOnly()
+        && (targetCanResolveFriendRequest()
+          || requesterCanCancelFriendRequest()
+          || participantCanRemoveFriendRequest());
+
+      allow delete: if false;
+    }
+  }
+}
