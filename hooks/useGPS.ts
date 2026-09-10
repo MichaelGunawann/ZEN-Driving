@@ -1,78 +1,130 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import * as Location from 'expo-location';
-import { Accelerometer } from 'expo-sensors';
 import { useStore } from './useStore';
+import { createSafetyDetector } from '../services/safetyDetection';
 
-const SPEED_LIMIT_KMH = 80;
-const AGGRESSIVE_G_THRESHOLD = 0.8;
+const GPS_STARTUP_FILTER_MS = 20000;
+const GPS_GOOD_ACCURACY_M = 35;
+const GPS_MAX_ACCEPTED_ACCURACY_M = 80;
 
 export function useGPS() {
-  const { drive, updateDrive, addSpeedingEvent, addAggressiveEvent } = useStore();
-  const [hasPermission, setHasPermission] = useState(false);
-  const locationSub = useRef<Location.LocationSubscription | null>(null);
-  const accelSub = useRef<ReturnType<typeof Accelerometer.addListener> | null>(null);
-  const lastLocation = useRef<Location.LocationObject | null>(null);
+  const updateDrive = useStore((s) => s.updateDrive);
+  const isActive = useStore((s) => s.drive.isActive);
+  const getState = useStore.getState;
 
-  const requestPermissions = async () => {
-    const { status } = await Location.requestForegroundPermissionsAsync();
-    if (status !== 'granted') return false;
-    setHasPermission(true);
-    return true;
-  };
+  const locationSub = useRef<Location.LocationSubscription | null>(null);
+  const lastLocation = useRef<Location.LocationObject | null>(null);
+  const maxSpeedRef = useRef(0);
+  const distanceRef = useRef(0);
+  const safetyDetectorRef = useRef(createSafetyDetector());
+  const trackingStartedAtRef = useRef(0);
 
   useEffect(() => {
-    if (!drive.isActive) { stopTracking(); return; }
+    if (!isActive) {
+      stopTracking();
+      return;
+    }
+
     startTracking();
     return () => stopTracking();
-  }, [drive.isActive]);
+  }, [isActive]);
 
   const startTracking = async () => {
-    const ok = await requestPermissions();
-    if (!ok) return;
+    const { status } = await Location.requestForegroundPermissionsAsync();
+    if (status !== 'granted') return;
+
+    maxSpeedRef.current = 0;
+    distanceRef.current = 0;
+    lastLocation.current = null;
+    safetyDetectorRef.current.reset();
+    trackingStartedAtRef.current = Date.now();
 
     locationSub.current = await Location.watchPositionAsync(
-      { accuracy: Location.Accuracy.High, timeInterval: 1000, distanceInterval: 5 },
+      {
+        accuracy: Location.Accuracy.BestForNavigation,
+        timeInterval: 500,
+        distanceInterval: 0,
+      },
       (location) => {
+        const now = Date.now();
+        const accuracy = location.coords.accuracy ?? GPS_MAX_ACCEPTED_ACCURACY_M;
+        const isStartup = now - trackingStartedAtRef.current < GPS_STARTUP_FILTER_MS;
+        if (accuracy > (isStartup ? GPS_GOOD_ACCURACY_M : GPS_MAX_ACCEPTED_ACCURACY_M)) return;
+
         const speedKmh = Math.max(0, (location.coords.speed ?? 0) * 3.6);
+        const coords = {
+          latitude: location.coords.latitude,
+          longitude: location.coords.longitude,
+        };
+
         let addedDistance = 0;
         if (lastLocation.current) {
           addedDistance = getDistanceKm(
-            lastLocation.current.coords.latitude, lastLocation.current.coords.longitude,
-            location.coords.latitude, location.coords.longitude
+            lastLocation.current.coords.latitude,
+            lastLocation.current.coords.longitude,
+            coords.latitude,
+            coords.longitude,
           );
         }
+        if (lastLocation.current && addedDistance > 0.12 && speedKmh < 10) return;
         lastLocation.current = location;
+
+        if (speedKmh > maxSpeedRef.current) maxSpeedRef.current = speedKmh;
+        distanceRef.current += addedDistance;
+
         updateDrive({
           currentSpeed: Math.round(speedKmh),
-          maxSpeed: Math.max(drive.maxSpeed, speedKmh),
-          distance: drive.distance + addedDistance,
-          route: [...drive.route, { latitude: location.coords.latitude, longitude: location.coords.longitude }],
+          maxSpeed: maxSpeedRef.current,
+          distance: distanceRef.current,
+          route: [coords],
         });
-        if (speedKmh > SPEED_LIMIT_KMH) addSpeedingEvent();
-      }
-    );
 
-    Accelerometer.setUpdateInterval(500);
-    accelSub.current = Accelerometer.addListener(({ x, y, z }) => {
-      const netG = Math.abs(Math.sqrt(x * x + y * y + z * z) - 1.0);
-      if (netG > AGGRESSIVE_G_THRESHOLD) addAggressiveEvent();
-    });
+        const safety = safetyDetectorRef.current.update(speedKmh, now);
+        for (const event of safety.events) {
+          const currentDrive = getState().drive;
+          const hadViolation = currentDrive.speedingEvents + currentDrive.aggressiveEvents > 0;
+          if (event === 'overspeeding') {
+            updateDrive({
+              speedingEvents: currentDrive.speedingEvents + 1,
+              score: hadViolation ? currentDrive.score - 8 : 0,
+            });
+          } else {
+            updateDrive({
+              aggressiveEvents: currentDrive.aggressiveEvents + 1,
+              score: hadViolation ? currentDrive.score - 12 : 0,
+            });
+          }
+        }
+      },
+    );
   };
 
   const stopTracking = () => {
     locationSub.current?.remove();
-    accelSub.current?.remove();
     locationSub.current = null;
-    accelSub.current = null;
   };
 
-  return { hasPermission, requestPermissions };
+  return {
+    requestPermissions: async () => {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      return status === 'granted';
+    },
+  };
 }
 
-function getDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number) {
+function getDistanceKm(
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number,
+): number {
   const R = 6371;
   const dLat = (lat2 - lat1) * Math.PI / 180;
   const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLon/2)**2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1 * Math.PI / 180) *
+    Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }

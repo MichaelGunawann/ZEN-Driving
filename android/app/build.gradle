@@ -81,6 +81,55 @@ react {
     autolinkLibrariesWithApp()
 }
 
+if (usePrebuiltBundle) {
+    tasks.withType(com.facebook.react.tasks.BundleHermesCTask).configureEach { task ->
+        task.sources.setIncludes([
+            "app/**/*.js",
+            "app/**/*.jsx",
+            "app/**/*.ts",
+            "app/**/*.tsx",
+            "components/**/*.js",
+            "components/**/*.jsx",
+            "components/**/*.ts",
+            "components/**/*.tsx",
+            "constants/**/*.js",
+            "constants/**/*.jsx",
+            "constants/**/*.ts",
+            "constants/**/*.tsx",
+            "context/**/*.js",
+            "context/**/*.jsx",
+            "context/**/*.ts",
+            "context/**/*.tsx",
+            "hooks/**/*.js",
+            "hooks/**/*.jsx",
+            "hooks/**/*.ts",
+            "hooks/**/*.tsx",
+            "services/**/*.js",
+            "services/**/*.jsx",
+            "services/**/*.ts",
+            "services/**/*.tsx",
+            "scripts/**/*.js",
+            "babel.config.js",
+            "metro.config.js"
+        ])
+        task.sources.setExcludes([
+            "**/android/**/*",
+            "**/ios/**/*",
+            "**/build/**/*",
+            "**/node_modules/**/*",
+            "**/.git/**/*",
+            "**/.gradle/**/*",
+            "**/.tmp-build/**/*",
+            "**/.expo*/**/*",
+            "**/.apk*/**/*",
+            "**/.dexcheck*/**/*",
+            "**/gradlecache/**/*",
+            "**/mockups/**/*",
+            "**/dist/**/*"
+        ])
+    }
+}
+
 /**
  * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
  */

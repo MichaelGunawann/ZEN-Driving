@@ -1,9 +1,11 @@
 // app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../context/ThemeContext';
 
 export default function TabLayout() {
+  const { t } = useTranslation();
   const { colors } = useTheme();
 
   return (
@@ -13,41 +15,46 @@ export default function TabLayout() {
         backgroundColor: colors.surface,
         borderTopColor: colors.border,
         borderTopWidth: 1,
-        height: 64,
-        paddingBottom: 8,
+        height: 68,
+        paddingBottom: 9,
+        paddingTop: 7,
       },
       tabBarActiveTintColor: colors.primary,
       tabBarInactiveTintColor: colors.textMuted,
-      tabBarLabelStyle: { fontSize: 10, fontWeight: '600', letterSpacing: 0.5 },
+      tabBarLabelStyle: { fontSize: 10, fontWeight: '700', letterSpacing: 0 },
     }}>
       <Tabs.Screen
-        name="home"
+        name="navigate"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color, size }) => <Ionicons name="home" size={size} color={color} />,
+          title: t('navigation'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="navigate" size={size} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="leaderboard"
+        name="news"
         options={{
-          title: 'Leaders',
-          tabBarIcon: ({ color, size }) => <Ionicons name="trophy" size={size} color={color} />,
+          title: t('newsSource'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="newspaper" size={size} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="records"
+        name="progress"
         options={{
-          title: 'Records',
-          tabBarIcon: ({ color, size }) => <Ionicons name="bar-chart" size={size} color={color} />,
+          title: t('progress'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="stats-chart" size={size} color={color} />,
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: t('profile'),
           tabBarIcon: ({ color, size }) => <Ionicons name="person" size={size} color={color} />,
         }}
       />
+      <Tabs.Screen name="home" options={{ href: null }} />
+      <Tabs.Screen name="friends" options={{ href: null }} />
+      <Tabs.Screen name="records" options={{ href: null }} />
+      <Tabs.Screen name="leaderboard" options={{ href: null }} />
     </Tabs>
   );
 }

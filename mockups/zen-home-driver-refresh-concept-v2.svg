@@ -1,0 +1,148 @@
+<svg width="1280" height="920" viewBox="0 0 1280 920" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#101820" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      .bg { fill: #edf2ef; }
+      .phone { fill: #f8faf8; stroke: #d7dfd9; stroke-width: 2; }
+      .surface { fill: #ffffff; stroke: #dfe7e1; stroke-width: 1.35; }
+      .soft { fill: #f1f5f2; stroke: #dfe7e1; stroke-width: 1.2; }
+      .ink { fill: #17231d; font-family: Inter, SF Pro Display, Segoe UI, Arial, sans-serif; letter-spacing: 0; }
+      .muted { fill: #68746e; font-family: Inter, SF Pro Display, Segoe UI, Arial, sans-serif; letter-spacing: 0; }
+      .tiny { font-size: 15px; font-weight: 750; }
+      .small { font-size: 18px; font-weight: 750; }
+      .body { font-size: 22px; font-weight: 850; }
+      .title { font-size: 31px; font-weight: 900; }
+      .big { font-size: 50px; font-weight: 950; }
+      .emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+      .green { fill: #167a4a; }
+      .greenBg { fill: #def4e7; }
+      .red { fill: #c43b36; }
+      .redBg { fill: #fae6e5; }
+      .amber { fill: #9a6114; }
+      .amberBg { fill: #f8efd9; }
+      .blue { fill: #256a8a; }
+      .blueBg { fill: #e4f2f7; }
+      .line { stroke: #dfe7e1; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1280" height="920"/>
+  <text class="ink title" x="56" y="70">Home refresh v2</text>
+  <text class="muted small" x="56" y="102">Weather dipisah, CTA di jangkauan jempol, crash data + berita, quick alarm untuk speeding/aggressive/long drive.</text>
+
+  <!-- HOME PHONE -->
+  <g filter="url(#softShadow)">
+    <rect class="phone" x="80" y="140" rx="42" ry="42" width="520" height="720"/>
+  </g>
+  <rect x="258" y="160" width="164" height="8" rx="4" fill="#d6ddd8"/>
+
+  <text class="muted tiny" x="120" y="205">HOME</text>
+  <text class="ink title" x="120" y="244">Hi, Michael</text>
+  <text class="muted small" x="120" y="274">Toyota Avanza 2020 · ID ZD-0241</text>
+  <rect x="520" y="204" width="40" height="40" rx="20" class="surface"/>
+  <text class="emoji" x="530" y="231" font-size="21">🌙</text>
+
+  <!-- Separate weather -->
+  <rect class="surface" x="120" y="302" width="400" height="64" rx="22"/>
+  <text class="emoji" x="145" y="342" font-size="31">🌤️</text>
+  <text class="ink body" x="192" y="330">29° Jakarta</text>
+  <text class="muted tiny" x="192" y="352">Cuaca aman, jalan tetap fokus</text>
+  <text class="green tiny" x="444" y="342">OK</text>
+
+  <!-- Score panel only score -->
+  <rect class="surface" x="120" y="386" width="190" height="116" rx="24"/>
+  <text class="muted tiny" x="146" y="424">DRIVE SCORE</text>
+  <text class="ink big" x="145" y="476">820</text>
+  <text class="muted tiny" x="234" y="472">24 trips</text>
+
+  <rect class="surface" x="330" y="386" width="190" height="116" rx="24"/>
+  <text class="muted tiny" x="356" y="424">TODAY</text>
+  <text class="green title" x="356" y="463">Safe</text>
+  <text class="muted tiny" x="356" y="485">No warning active</text>
+
+  <!-- Quick alarm -->
+  <text class="ink body" x="120" y="546">Quick alarm</text>
+  <text class="muted tiny" x="120" y="569">Aktifkan reminder saat mulai berkendara</text>
+  <rect class="surface" x="120" y="588" width="124" height="78" rx="22"/>
+  <text class="emoji" x="144" y="624" font-size="25">⚡</text>
+  <text class="ink tiny" x="176" y="616">Speed</text>
+  <text class="muted tiny" x="144" y="646">Overspeed</text>
+  <rect class="surface" x="258" y="588" width="124" height="78" rx="22"/>
+  <text class="emoji" x="282" y="624" font-size="25">↔️</text>
+  <text class="ink tiny" x="314" y="616">Style</text>
+  <text class="muted tiny" x="282" y="646">Aggressive</text>
+  <rect class="surface" x="396" y="588" width="124" height="78" rx="22"/>
+  <text class="emoji" x="420" y="624" font-size="25">⏱️</text>
+  <text class="ink tiny" x="452" y="616">Fatigue</text>
+  <text class="muted tiny" x="420" y="646">2+ hours</text>
+
+  <!-- Crash carousel -->
+  <text class="ink body" x="120" y="708">Kecelakaan tol</text>
+  <text class="muted tiny" x="120" y="731">Data harian + berita terbaru</text>
+  <rect x="462" y="704" width="58" height="32" rx="16" class="surface"/>
+  <text class="green tiny" x="481" y="726">↻</text>
+  <rect class="surface" x="120" y="752" width="246" height="76" rx="22"/>
+  <text class="red title" x="146" y="795">12</text>
+  <text class="muted tiny" x="202" y="779">kejadian</text>
+  <text class="muted tiny" x="202" y="804">18 luka · 1 fatal</text>
+  <rect class="surface" x="382" y="752" width="246" height="76" rx="22"/>
+  <text class="blue tiny" x="408" y="779">BERITA</text>
+  <text class="ink tiny" x="408" y="803">Kecelakaan beruntun di ruas tol...</text>
+  <text class="muted tiny" x="408" y="823">Kompas · 2 jam lalu</text>
+  <circle cx="294" cy="842" r="5" fill="#167a4a"/>
+  <circle cx="314" cy="842" r="5" fill="#cbd5cf"/>
+  <circle cx="334" cy="842" r="5" fill="#cbd5cf"/>
+
+  <!-- Sticky CTA -->
+  <g filter="url(#softShadow)">
+    <rect x="116" y="780" width="408" height="68" rx="24" fill="#178a52"/>
+  </g>
+  <text class="emoji" x="224" y="824" font-size="27">▶️</text>
+  <text x="264" y="823" fill="#ffffff" font-family="Inter, Segoe UI, Arial" font-size="23" font-weight="900">Start drive</text>
+
+  <!-- DRIVER CHECK PHONE -->
+  <g filter="url(#softShadow)">
+    <rect class="phone" x="680" y="140" rx="42" ry="42" width="520" height="720"/>
+  </g>
+  <rect x="858" y="160" width="164" height="8" rx="4" fill="#d6ddd8"/>
+  <text class="muted tiny" x="720" y="205">DRIVER CHECK</text>
+  <text class="ink title" x="720" y="246">Kondisi pengemudi</text>
+  <text class="muted small" x="720" y="276">Jawab jujur, bukan ujian.</text>
+
+  <rect class="surface" x="720" y="312" width="400" height="190" rx="26"/>
+  <text class="ink body" x="750" y="354">KSS Sleepiness</text>
+  <text class="muted tiny" x="750" y="379">Geser sesuai rasa kantuk sekarang</text>
+  <line x1="770" y1="430" x2="1070" y2="430" stroke="#d8e0da" stroke-width="12" stroke-linecap="round"/>
+  <line x1="770" y1="430" x2="895" y2="430" stroke="#178a52" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="895" cy="430" r="22" fill="#178a52"/>
+  <text x="888" y="438" fill="#fff" font-family="Inter, Segoe UI, Arial" font-size="20" font-weight="900">4</text>
+  <text class="green tiny" x="750" y="474">1 Segar</text>
+  <text class="muted tiny" x="910" y="474">5 Mulai mengantuk</text>
+  <text class="red tiny" x="1030" y="474">9 Bahaya</text>
+
+  <rect class="surface" x="720" y="526" width="400" height="62" rx="22"/>
+  <text class="ink small" x="750" y="564">Capek berat?</text>
+  <rect x="920" y="542" width="76" height="30" rx="15" class="greenBg"/>
+  <text class="green tiny" x="943" y="563">Tidak</text>
+  <rect x="1008" y="542" width="76" height="30" rx="15" class="soft"/>
+  <text class="muted tiny" x="1033" y="563">Ya</text>
+
+  <rect class="surface" x="720" y="606" width="400" height="62" rx="22"/>
+  <text class="ink small" x="750" y="644">Emosi / buru-buru?</text>
+  <rect x="920" y="622" width="76" height="30" rx="15" class="greenBg"/>
+  <text class="green tiny" x="943" y="643">Tidak</text>
+  <rect x="1008" y="622" width="76" height="30" rx="15" class="soft"/>
+  <text class="muted tiny" x="1033" y="643">Ya</text>
+
+  <rect class="surface" x="720" y="686" width="400" height="62" rx="22"/>
+  <text class="ink small" x="750" y="724">Siap tanpa main HP?</text>
+  <rect x="920" y="702" width="76" height="30" rx="15" class="greenBg"/>
+  <text class="green tiny" x="943" y="723">Ya</text>
+  <rect x="1008" y="702" width="76" height="30" rx="15" class="soft"/>
+  <text class="muted tiny" x="1033" y="723">Tidak</text>
+
+  <rect x="720" y="778" width="400" height="60" rx="22" fill="#178a52"/>
+  <text x="844" y="815" fill="#ffffff" font-family="Inter, Segoe UI, Arial" font-size="22" font-weight="900">Lanjut berkendara</text>
+</svg>

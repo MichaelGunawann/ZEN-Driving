@@ -1,51 +1,50 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DarkColors, LightColors } from '../constants/theme';
 
-type ThemeMode = 'light' | 'dark' | 'system';
+type ThemeColors = typeof DarkColors;
 
-type ThemeContextType = {
-  mode: ThemeMode;
+interface ThemeContextType {
   isDark: boolean;
-  colors: typeof DarkColors;
-  setMode: (mode: ThemeMode) => void;
-};
+  toggleTheme: () => void;
+  colors: ThemeColors;
+}
 
 const ThemeContext = createContext<ThemeContextType>({
-  mode: 'dark',
   isDark: true,
+  toggleTheme: () => {},
   colors: DarkColors,
-  setMode: () => {},
 });
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const systemScheme = useColorScheme();
-  const [mode, setModeState] = useState<ThemeMode>('dark');
+const THEME_KEY = '@zen_driving_theme';
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
-    AsyncStorage.getItem('themeMode').then((saved: string | null) => {
-      if (saved === 'light' || saved === 'dark' || saved === 'system') {
-        setModeState(saved);
-      }
+    AsyncStorage.getItem(THEME_KEY).then((val) => {
+      if (val === 'light') setIsDark(false);
+      else setIsDark(true);
     });
   }, []);
 
-  const setMode = (newMode: ThemeMode) => {
-    setModeState(newMode);
-    AsyncStorage.setItem('themeMode', newMode);
+  const toggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      AsyncStorage.setItem(THEME_KEY, next ? 'dark' : 'light');
+      return next;
+    });
   };
-
-  const isDark =
-    mode === 'dark' || (mode === 'system' && systemScheme === 'dark');
 
   const colors = isDark ? DarkColors : LightColors;
 
   return (
-    <ThemeContext.Provider value={{ mode, isDark, colors, setMode }}>
+    <ThemeContext.Provider value={{ isDark, toggleTheme, colors }}>
       {children}
     </ThemeContext.Provider>
   );
 }
 
-export const useTheme = () => useContext(ThemeContext);
+export function useTheme() {
+  return useContext(ThemeContext);
+}

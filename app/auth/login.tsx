@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Alert, ActivityIndicator } from 'react-native';
 import { router } from 'expo-router';
-import { signIn, getProfile } from '../../services/firebase';
+import { Ionicons } from '@expo/vector-icons';
+import { loginUser, getProfile, resetPassword } from '../../services/firebase';
 import { useStore } from '../../hooks/useStore';
 import { Colors, Spacing, Radius, Typography } from '../../constants/theme';
 
@@ -9,19 +10,38 @@ export default function LoginScreen() {
   const setUser = useStore((s) => s.setUser);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [resetting, setResetting] = useState(false);
 
   const handleLogin = async () => {
     if (!email || !password) { Alert.alert('Error', 'Please fill in all fields'); return; }
     try {
       setLoading(true);
-      const cred = await signIn(email, password);
-      const profile = await getProfile(cred.user.uid);
+      const user = await loginUser(email, password);   // returns cred.user directly
+const profile = await getProfile(user.uid);
       setUser(profile);
-      router.replace('/(tabs)/home');
+      router.replace('/drive');
     } catch (e: any) {
       Alert.alert('Login Failed', e.message);
     } finally { setLoading(false); }
+  };
+
+  const handleForgotPassword = async () => {
+    const targetEmail = email.trim();
+    if (!targetEmail) {
+      Alert.alert('Email required', 'Enter your email first, then tap Forgot password again.');
+      return;
+    }
+    try {
+      setResetting(true);
+      await resetPassword(targetEmail);
+      Alert.alert('Reset link sent', `Check ${targetEmail} for the password reset link.`);
+    } catch (e: any) {
+      Alert.alert('Reset failed', e.message ?? 'Could not send reset email. Try again.');
+    } finally {
+      setResetting(false);
+    }
   };
 
   return (
@@ -33,7 +53,30 @@ export default function LoginScreen() {
       <View style={s.form}>
         <Text style={s.title}>Welcome back</Text>
         <TextInput style={s.input} placeholder="Email" placeholderTextColor={Colors.textMuted} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" />
-        <TextInput style={s.input} placeholder="Password" placeholderTextColor={Colors.textMuted} value={password} onChangeText={setPassword} secureTextEntry />
+        <View style={s.passwordBox}>
+          <TextInput
+            style={s.passwordInput}
+            placeholder="Password"
+            placeholderTextColor={Colors.textMuted}
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry={!showPassword}
+          />
+          <TouchableOpacity
+            style={s.eyeBtn}
+            onPress={() => setShowPassword((value) => !value)}
+            accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+          >
+            <Ionicons name={showPassword ? 'eye-off' : 'eye'} size={20} color={Colors.textMuted} />
+          </TouchableOpacity>
+        </View>
+        <TouchableOpacity style={s.forgotBtn} onPress={handleForgotPassword} disabled={resetting}>
+          {resetting ? (
+            <ActivityIndicator color={Colors.primary} size="small" />
+          ) : (
+            <Text style={s.forgotText}>Forgot password?</Text>
+          )}
+        </TouchableOpacity>
         <TouchableOpacity style={s.btn} onPress={handleLogin} disabled={loading}>
           {loading ? <ActivityIndicator color={Colors.textOnPrimary} /> : <Text style={s.btnText}>Sign In</Text>}
         </TouchableOpacity>
@@ -53,6 +96,29 @@ const s = StyleSheet.create({
   form: { gap: Spacing.md },
   title: { fontSize: Typography.xxl, fontWeight: '700', color: Colors.textPrimary, marginBottom: Spacing.md },
   input: { backgroundColor: Colors.surface, borderRadius: Radius.md, padding: Spacing.lg, color: Colors.textPrimary, fontSize: Typography.md, borderWidth: 1, borderColor: Colors.border },
+  passwordBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.surface,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  passwordInput: {
+    flex: 1,
+    padding: Spacing.lg,
+    color: Colors.textPrimary,
+    fontSize: Typography.md,
+  },
+  eyeBtn: {
+    width: 48,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 4,
+  },
+  forgotBtn: { alignSelf: 'flex-end', minHeight: 28, justifyContent: 'center' },
+  forgotText: { color: Colors.primary, fontWeight: '700', fontSize: Typography.sm },
   btn: { backgroundColor: Colors.primary, borderRadius: Radius.md, padding: Spacing.lg, alignItems: 'center', marginTop: Spacing.sm },
   btnText: { color: Colors.textOnPrimary, fontWeight: '700', fontSize: Typography.md },
   link: { textAlign: 'center', color: Colors.textSecondary, marginTop: Spacing.md },

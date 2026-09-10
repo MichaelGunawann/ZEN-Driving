@@ -69,35 +69,70 @@ function groupByMonth(sessions: Session[]) {
   return map;
 }
 
-function avgScore(sessions: Session[]) {
+function totalPoints(sessions: Session[]) {
   if (!sessions.length) return 0;
-  return Math.round(sessions.reduce((a, s) => a + s.score, 0) / sessions.length);
+  return Math.round(sessions.reduce((a, s) => a + (s.score ?? 0), 0));
 }
 
-function ScoreBar({ score, colors }: { score: number; colors: any }) {
-  const color = score >= 80 ? colors.primary : score >= 50 ? colors.warning : colors.danger;
+function pointColor(points: number, colors: any) {
+  return points >= 0 ? colors.primary : colors.danger;
+}
+
+function incidentDensity(sessions: Session[]) {
+  const km = sessions.reduce((a, s) => a + (s.distance ?? 0), 0);
+  const incidents = sessions.reduce((a, s) => a + (s.speedingEvents ?? 0) + (s.aggressiveEvents ?? 0), 0);
+  if (km <= 0) return incidents;
+  return Number(((incidents / km) * 100).toFixed(1));
+}
+
+function behaviorLabel(points: number, incidentsPer100Km: number, t: (key: string) => string) {
+  if (incidentsPer100Km === 0 && points > 0) return t('drivingConditionClean');
+  if (points >= 0 && incidentsPer100Km <= 2) return t('drivingConditionStable');
+  return t('drivingConditionRisky');
+}
+
+function PointsBar({ points, maxAbs, colors }: { points: number; maxAbs: number; colors: any }) {
+  const width = Math.min(50, (Math.abs(points) / Math.max(1, maxAbs)) * 50);
+  const style = points >= 0
+    ? { left: '50%' as any, width: `${width}%` as any }
+    : { right: '50%' as any, width: `${width}%` as any };
   return (
     <View style={[barStyles.container, { backgroundColor: colors.border }]}>
-      <View style={[barStyles.fill, { width: `${score}%` as any, backgroundColor: color }]} />
+      <View style={[barStyles.midline, { backgroundColor: colors.textMuted }]} />
+      <View style={[barStyles.fill, style, { backgroundColor: pointColor(points, colors) }]} />
     </View>
   );
 }
 const barStyles = StyleSheet.create({
-  container: { height: 6, borderRadius: 3, overflow: 'hidden', flex: 1 },
-  fill: { height: '100%', borderRadius: 3 },
+  container: { height: 8, borderRadius: 4, overflow: 'hidden', flex: 1 },
+  midline: { position: 'absolute', left: '50%', width: 1, height: '100%', opacity: 0.6 },
+  fill: { position: 'absolute', top: 0, height: '100%', borderRadius: 4 },
 });
 
 function MiniChart({ sessions, colors }: { sessions: Session[]; colors: any }) {
   const last6 = sessions.slice(0, 6).reverse();
-  const max = Math.max(...last6.map((s) => s.score), 1);
+  const maxAbs = Math.max(...last6.map((s) => Math.abs(s.score ?? 0)), 1);
   return (
     <View style={chartStyles.container}>
       {last6.map((s, i) => {
-        const h = (s.score / max) * 60;
-        const color = s.score >= 80 ? colors.primary : s.score >= 50 ? colors.warning : colors.danger;
+        const h = Math.max(4, (Math.abs(s.score ?? 0) / maxAbs) * 36);
+        const isPositive = (s.score ?? 0) >= 0;
         return (
           <View key={i} style={chartStyles.barWrap}>
-            <View style={[chartStyles.bar, { height: h, backgroundColor: color }]} />
+            <View style={chartStyles.barSlot}>
+              <View style={[chartStyles.axis, { backgroundColor: colors.border }]} />
+              <View
+                style={[
+                  chartStyles.bar,
+                  {
+                    height: h,
+                    backgroundColor: pointColor(s.score ?? 0, colors),
+                    bottom: isPositive ? 36 : undefined,
+                    top: isPositive ? undefined : 36,
+                  },
+                ]}
+              />
+            </View>
             <Text style={[chartStyles.label, { color: colors.textMuted }]}>
               {s.date.slice(8, 10)}
             </Text>
@@ -108,9 +143,11 @@ function MiniChart({ sessions, colors }: { sessions: Session[]; colors: any }) {
   );
 }
 const chartStyles = StyleSheet.create({
-  container: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, height: 80, marginVertical: Spacing.md },
+  container: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, height: 92, marginVertical: Spacing.md },
   barWrap: { flex: 1, alignItems: 'center', gap: 4 },
-  bar: { width: '100%', borderRadius: 4, minHeight: 4 },
+  barSlot: { width: '100%', height: 72, position: 'relative', justifyContent: 'center' },
+  axis: { position: 'absolute', left: 0, right: 0, top: 36, height: 1 },
+  bar: { position: 'absolute', width: '100%', borderRadius: 4 },
   label: { fontSize: 9 },
 });
 
@@ -124,7 +161,7 @@ export default function RecordsScreen() {
 
   useEffect(() => {
     if (!user) return;
-    getDriveSessions(user.uid)
+    getDriveSessions(user.uid, 1000)
       .then((data) => {
         setSessions(data as Session[]);
         const currentKey = new Date().toISOString().slice(0, 7);
@@ -148,25 +185,30 @@ export default function RecordsScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
       <View style={styles.header}>
         <Text style={[styles.title, { color: colors.textPrimary }]}>{t('drivingRecords')}</Text>
-        <Text style={[styles.subtitle, { color: colors.textMuted }]}>{sessions.length}{' total trips'}</Text>
+        {/* ✅ FIX: was {sessions.length}{' total trips'} — adjacent text nodes crash RN */}
+        <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+          {`${sessions.length} total trips`}
+        </Text>
       </View>
 
       {sessions.length === 0 ? (
         <View style={styles.center}>
           <Ionicons name="car-outline" size={56} color={colors.textMuted} />
-          <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{'No drives recorded yet.'}</Text>
+          <Text style={[styles.emptyText, { color: colors.textSecondary }]}>No drives recorded yet.</Text>
           <Text style={[styles.emptySubtext, { color: colors.textMuted }]}>
-            {'Start your first drive to see records here.'}
+            Start your first drive to see records here.
           </Text>
         </View>
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
           {months.map((monthKey) => {
             const monthSessions = grouped[monthKey];
-            const avg = avgScore(monthSessions);
+            const points = totalPoints(monthSessions);
+            const density = incidentDensity(monthSessions);
             const isExpanded = expandedMonth === monthKey;
             const monthLabel = formatMonthLabel(monthKey);
             const totalKm = monthSessions.reduce((a, s) => a + (s.distance ?? 0), 0);
+            const maxAbs = Math.max(...monthSessions.map((s) => Math.abs(s.score ?? 0)), 1);
 
             return (
               <View key={monthKey} style={[styles.monthCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
@@ -178,18 +220,19 @@ export default function RecordsScreen() {
                 >
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.monthLabel, { color: colors.textPrimary }]}>{monthLabel}</Text>
+                    {/* ✅ FIX: was {monthSessions.length}{' trips · '}{totalKm.toFixed(1)}{' km'} */}
                     <Text style={[styles.monthMeta, { color: colors.textMuted }]}>
-                      {monthSessions.length}{' trips · '}{totalKm.toFixed(1)}{' km'}
+                      {`${monthSessions.length} trips · ${totalKm.toFixed(1)} km`}
                     </Text>
                   </View>
                   <View style={styles.avgScoreBadge}>
                     <Text style={[
                       styles.avgScoreText,
-                      { color: avg >= 80 ? colors.primary : avg >= 50 ? colors.warning : colors.danger },
-                    ]}>
-                      {avg}
+                      { color: pointColor(points, colors) },
+                    ]} numberOfLines={1} adjustsFontSizeToFit>
+                      {`${points >= 0 ? '+' : ''}${points}`}
                     </Text>
-                    <Text style={[styles.avgScoreLabel, { color: colors.textMuted }]}>{'avg'}</Text>
+                    <Text style={[styles.avgScoreLabel, { color: colors.textMuted }]}>{t('points')}</Text>
                   </View>
                   <Ionicons
                     name={isExpanded ? 'chevron-up' : 'chevron-down'}
@@ -203,7 +246,7 @@ export default function RecordsScreen() {
                     {/* Mini chart */}
                     <View style={styles.chartSection}>
                       <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
-                        {'Score trend (recent trips)'}
+                        {t('pointsTrend')}
                       </Text>
                       <MiniChart sessions={monthSessions} colors={colors} />
                     </View>
@@ -211,37 +254,38 @@ export default function RecordsScreen() {
                     {/* Month summary */}
                     <View style={[styles.summaryRow, { backgroundColor: colors.surfaceElevated }]}>
                       <View style={styles.summaryItem}>
-                        <Text style={[styles.summaryValue, { color: colors.textPrimary }]}>
-                          {monthSessions.reduce((a, s) => a + (s.speedingEvents ?? 0), 0)}
+                        <Text style={[styles.summaryValue, { color: colors.textPrimary }]} numberOfLines={1} adjustsFontSizeToFit>
+                          {`${points >= 0 ? '+' : ''}${points}`}
                         </Text>
                         <Text style={[styles.summaryLabel, { color: colors.textMuted }]}>
-                          {t('overspeedingEvents')}
+                          {t('totalPoints')}
                         </Text>
                       </View>
                       <View style={[styles.summaryDivider, { backgroundColor: colors.border }]} />
                       <View style={styles.summaryItem}>
-                        <Text style={[styles.summaryValue, { color: colors.textPrimary }]}>
-                          {monthSessions.reduce((a, s) => a + (s.aggressiveEvents ?? 0), 0)}
+                        <Text style={[styles.summaryValue, { color: colors.textPrimary }]} numberOfLines={1} adjustsFontSizeToFit>
+                          {density}
                         </Text>
                         <Text style={[styles.summaryLabel, { color: colors.textMuted }]}>
-                          {t('aggressiveEvents')}
+                          {t('incidentsPer100Km')}
                         </Text>
                       </View>
                       <View style={[styles.summaryDivider, { backgroundColor: colors.border }]} />
                       <View style={styles.summaryItem}>
-                        <Text style={[styles.summaryValue, { color: colors.textPrimary }]}>
+                        <Text style={[styles.summaryValue, { color: colors.textPrimary }]} numberOfLines={1} adjustsFontSizeToFit>
                           {totalKm.toFixed(1)}
                         </Text>
-                        <Text style={[styles.summaryLabel, { color: colors.textMuted }]}>{'km total'}</Text>
+                        {/* ✅ FIX: was {'km total'} bare string — now plain text inside Text */}
+                        <Text style={[styles.summaryLabel, { color: colors.textMuted }]}>{t('kmTotal')}</Text>
                       </View>
                     </View>
 
                     {/* Trip list */}
                     <Text style={[styles.sectionLabel, { color: colors.textMuted, marginTop: Spacing.md, paddingHorizontal: Spacing.lg }]}>
-                      {'Trip history'}
+                      Trip history
                     </Text>
                     {monthSessions.map((s) => {
-                      const scoreColor = s.score >= 80 ? colors.primary : s.score >= 50 ? colors.warning : colors.danger;
+                      const scoreColor = pointColor(s.score ?? 0, colors);
                       const duration = s.endTime && s.startTime
                         ? Math.round((s.endTime - s.startTime) / 60000) : 0;
                       return (
@@ -251,25 +295,30 @@ export default function RecordsScreen() {
                               {formatTripDate(s.date)}
                             </Text>
                             <View style={styles.tripMeta}>
+                              {/* ✅ FIX: was {(s.distance ?? 0).toFixed(1)}{' km'} */}
                               <Text style={[styles.tripMetaText, { color: colors.textSecondary }]}>
-                                {(s.distance ?? 0).toFixed(1)}{' km'}
+                                {`${(s.distance ?? 0).toFixed(1)} km`}
                               </Text>
-                              <Text style={[styles.tripMetaDot, { color: colors.textMuted }]}>{'·'}</Text>
+                              <Text style={[styles.tripMetaDot, { color: colors.textMuted }]}>·</Text>
+                              {/* ✅ FIX: was {duration}{' min'} */}
                               <Text style={[styles.tripMetaText, { color: colors.textSecondary }]}>
-                                {duration}{' min'}
+                                {`${duration} min`}
                               </Text>
                               {s.speedingEvents > 0 && (
                                 <>
-                                  <Text style={[styles.tripMetaDot, { color: colors.textMuted }]}>{'·'}</Text>
+                                  <Text style={[styles.tripMetaDot, { color: colors.textMuted }]}>·</Text>
+                                  {/* ✅ FIX: was {s.speedingEvents}{' speeding'} */}
                                   <Text style={[styles.tripMetaText, { color: colors.danger }]}>
-                                    {s.speedingEvents}{' speeding'}
+                                    {`${s.speedingEvents} speeding`}
                                   </Text>
                                 </>
                               )}
                             </View>
                             <View style={styles.scoreBarRow}>
-                              <ScoreBar score={s.score} colors={colors} />
-                              <Text style={[styles.tripScore, { color: scoreColor }]}>{s.score}</Text>
+                              <PointsBar points={s.score ?? 0} maxAbs={maxAbs} colors={colors} />
+                              <Text style={[styles.tripScore, { color: scoreColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                                {`${(s.score ?? 0) >= 0 ? '+' : ''}${s.score ?? 0}`}
+                              </Text>
                             </View>
                           </View>
                         </View>
@@ -301,8 +350,8 @@ const styles = StyleSheet.create({
   monthHeader: { flexDirection: 'row', alignItems: 'center', padding: Spacing.lg },
   monthLabel: { fontSize: Typography.md, fontWeight: '700' },
   monthMeta: { fontSize: Typography.sm, marginTop: 2 },
-  avgScoreBadge: { alignItems: 'center' },
-  avgScoreText: { fontSize: Typography.xl, fontWeight: '900' },
+  avgScoreBadge: { alignItems: 'center', minWidth: 54 },
+  avgScoreText: { fontSize: Typography.xl, fontWeight: '900', minWidth: 54, textAlign: 'center' },
   avgScoreLabel: { fontSize: 10 },
 
   chartSection: { paddingHorizontal: Spacing.lg },
@@ -314,7 +363,7 @@ const styles = StyleSheet.create({
   },
   summaryItem: { flex: 1, alignItems: 'center' },
   summaryDivider: { width: 1 },
-  summaryValue: { fontSize: Typography.xl, fontWeight: '800' },
+  summaryValue: { fontSize: Typography.xl, fontWeight: '800', minWidth: 48, textAlign: 'center' },
   summaryLabel: { fontSize: 10, marginTop: 2, textAlign: 'center' },
 
   tripRow: { paddingHorizontal: Spacing.lg, paddingVertical: Spacing.md, borderTopWidth: 1 },
@@ -323,5 +372,5 @@ const styles = StyleSheet.create({
   tripMetaText: { fontSize: Typography.xs },
   tripMetaDot: { fontSize: Typography.xs },
   scoreBarRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, marginTop: Spacing.sm },
-  tripScore: { fontSize: Typography.sm, fontWeight: '800', width: 28, textAlign: 'right' },
+  tripScore: { fontSize: Typography.sm, fontWeight: '800', minWidth: 46, textAlign: 'right', flexShrink: 0 },
 });

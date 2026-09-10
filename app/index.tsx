@@ -1,61 +1,177 @@
 import { useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, Animated } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Animated,
+  Dimensions,
+  Easing,
+} from 'react-native';
 import { router } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
+import { Ionicons } from '@expo/vector-icons';
 import { useStore } from '../hooks/useStore';
-import { useTranslation } from 'react-i18next';
 
-export default function LoadingScreen() {
-  const { t } = useTranslation();
+const { width } = Dimensions.get('window');
+
+export default function Index() {
   const user = useStore((s) => s.user);
+  const latestUserRef = useRef(user);
+
+  const lineAnim = useRef(new Animated.Value(0)).current;
   const logoScale = useRef(new Animated.Value(0.6)).current;
   const logoOpacity = useRef(new Animated.Value(0)).current;
-  const taglineOpacity = useRef(new Animated.Value(0)).current;
-  const taglineY = useRef(new Animated.Value(20)).current;
+  const textOpacity = useRef(new Animated.Value(0)).current;
+  const glowPulse = useRef(new Animated.Value(1)).current;
+  const fadeOut = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
-    SplashScreen.hideAsync();
-    Animated.sequence([
-      Animated.parallel([
-        Animated.spring(logoScale, { toValue: 1, tension: 60, friction: 8, useNativeDriver: true }),
-        Animated.timing(logoOpacity, { toValue: 1, duration: 600, useNativeDriver: true }),
-      ]),
-      Animated.parallel([
-        Animated.timing(taglineOpacity, { toValue: 1, duration: 500, useNativeDriver: true }),
-        Animated.timing(taglineY, { toValue: 0, duration: 500, useNativeDriver: true }),
-      ]),
-    ]).start();
-
-    const timer = setTimeout(() => {
-      if (user) { router.replace('/(tabs)/home'); }
-      else { router.replace('/auth/login'); }
-    }, 2400);
-    return () => clearTimeout(timer);
+    latestUserRef.current = user;
   }, [user]);
 
+  useEffect(() => {
+    let navigated = false;
+    const goNext = () => {
+      if (navigated) return;
+      navigated = true;
+      router.replace(latestUserRef.current ? '/drive' : '/auth/login');
+    };
+    const fallbackTimer = setTimeout(goNext, 1800);
+    const animation = Animated.sequence([
+      Animated.timing(lineAnim, {
+        toValue: 1,
+        duration: 220,
+        easing: Easing.out(Easing.ease),
+        useNativeDriver: false,
+      }),
+
+      Animated.parallel([
+        Animated.spring(logoScale, {
+          toValue: 1,
+          friction: 6,
+          tension: 70,
+          useNativeDriver: true,
+        }),
+        Animated.timing(logoOpacity, {
+          toValue: 1,
+          duration: 180,
+          useNativeDriver: true,
+        }),
+      ]),
+
+      Animated.timing(textOpacity, {
+        toValue: 1,
+        duration: 140,
+        useNativeDriver: true,
+      }),
+
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(glowPulse, {
+            toValue: 1.12,
+            duration: 180,
+            useNativeDriver: true,
+          }),
+          Animated.timing(glowPulse, {
+            toValue: 1,
+            duration: 180,
+            useNativeDriver: true,
+          }),
+        ]),
+        { iterations: 1 }
+      ),
+
+      Animated.timing(fadeOut, {
+        toValue: 0,
+        duration: 160,
+        useNativeDriver: true,
+      }),
+    ]);
+
+    animation.start(goNext);
+
+    return () => {
+      clearTimeout(fallbackTimer);
+      animation.stop();
+    };
+  }, []);
+
+  const routeWidth = lineAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, width * 0.65],
+  });
+
   return (
-    <View style={styles.container}>
-      <View style={styles.glow} />
-      <Animated.View style={[styles.logoContainer, { opacity: logoOpacity, transform: [{ scale: logoScale }] }]}>
-        <Text style={styles.zen}>ZEN</Text>
-        <Text style={styles.driving}>Driving</Text>
-        <View style={styles.accent} />
+    <Animated.View style={[styles.container, { opacity: fadeOut }]}>
+      <Animated.View style={[styles.routeLine, { width: routeWidth }]} />
+
+      <Animated.View
+        style={[
+          styles.logoWrap,
+          {
+            opacity: logoOpacity,
+            transform: [
+              { scale: logoScale },
+              { scale: glowPulse },
+            ],
+          },
+        ]}
+      >
+        <Ionicons name="navigate" size={48} color="#000" />
       </Animated.View>
-      <Animated.Text style={[styles.tagline, { opacity: taglineOpacity, transform: [{ translateY: taglineY }] }]}>
-        {t('tagline')}
+
+      <Animated.Text style={[styles.title, { opacity: textOpacity }]}>
+        ZEN DRIVING
       </Animated.Text>
-      <Text style={styles.version}>v1.0.0</Text>
-    </View>
+
+      <Animated.Text style={[styles.subtitle, { opacity: textOpacity }]}>
+        DRIVE SAFE • DRIVE SMART
+      </Animated.Text>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#00E676', alignItems: 'center', justifyContent: 'center' },
-  glow: { position: 'absolute', width: 320, height: 320, borderRadius: 160, backgroundColor: 'rgba(255,255,255,0.12)' },
-  logoContainer: { alignItems: 'center' },
-  zen: { fontSize: 72, fontWeight: '900', letterSpacing: 12, color: '#0A0A0A' },
-  driving: { fontSize: 22, fontWeight: '300', letterSpacing: 8, color: '#0A0A0A', marginTop: -8 },
-  accent: { width: 48, height: 3, backgroundColor: '#0A0A0A', borderRadius: 2, marginTop: 16, opacity: 0.4 },
-  tagline: { marginTop: 40, fontSize: 13, color: '#0A0A0A', letterSpacing: 1.5, opacity: 0.7, textTransform: 'uppercase' },
-  version: { position: 'absolute', bottom: 48, fontSize: 11, color: '#0A0A0A', opacity: 0.35, letterSpacing: 1 },
+  container: {
+    flex: 1,
+    backgroundColor: '#050505',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  routeLine: {
+    position: 'absolute',
+    height: 4,
+    backgroundColor: '#00E676',
+    borderRadius: 2,
+    top: '42%',
+  },
+
+  logoWrap: {
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    backgroundColor: '#00E676',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#00E676',
+    shadowOpacity: 0.7,
+    shadowRadius: 20,
+    elevation: 18,
+    marginBottom: 28,
+  },
+
+  title: {
+    color: '#FFFFFF',
+    fontSize: 30,
+    fontWeight: '900',
+    letterSpacing: 3,
+  },
+
+  subtitle: {
+    marginTop: 10,
+    color: 'rgba(255,255,255,0.55)',
+    fontSize: 12,
+    letterSpacing: 2,
+    fontWeight: '600',
+  },
 });

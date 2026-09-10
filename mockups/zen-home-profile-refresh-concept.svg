@@ -1,0 +1,140 @@
+<svg width="1280" height="900" viewBox="0 0 1280 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#101820" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      .bg { fill: #eef2f3; }
+      .phone { fill: #f7f8f6; stroke: #d7ddd8; stroke-width: 2; }
+      .surface { fill: #ffffff; stroke: #dde4df; stroke-width: 1.4; }
+      .mutedSurface { fill: #f0f4f2; }
+      .ink { fill: #18221d; font-family: Inter, SF Pro Display, Segoe UI, Arial, sans-serif; }
+      .muted { fill: #65716b; font-family: Inter, SF Pro Display, Segoe UI, Arial, sans-serif; }
+      .tiny { font-size: 16px; font-weight: 700; letter-spacing: 0; }
+      .small { font-size: 19px; font-weight: 750; letter-spacing: 0; }
+      .body { font-size: 22px; font-weight: 800; letter-spacing: 0; }
+      .title { font-size: 31px; font-weight: 900; letter-spacing: 0; }
+      .big { font-size: 54px; font-weight: 950; letter-spacing: 0; }
+      .emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+      .green { fill: #167a4a; }
+      .greenBg { fill: #dff4e8; }
+      .red { fill: #c73b37; }
+      .redBg { fill: #fae6e5; }
+      .blue { fill: #256a8a; }
+      .blueBg { fill: #e4f1f6; }
+      .amber { fill: #a46612; }
+      .amberBg { fill: #f9efd8; }
+      .line { stroke: #dfe6e1; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1280" height="900"/>
+  <text class="ink title" x="56" y="70">ZEN Driving refresh concept</text>
+  <text class="muted small" x="56" y="102">Lebih minimal, tetap padat. Weather pakai native emoji Android/iOS. Crash update jadi carousel kartu seragam.</text>
+
+  <!-- Home phone -->
+  <g filter="url(#softShadow)">
+    <rect class="phone" x="72" y="140" rx="42" ry="42" width="520" height="700"/>
+  </g>
+  <rect x="250" y="160" width="164" height="8" rx="4" fill="#d6ddd8"/>
+  <text class="muted tiny" x="112" y="205">HOME</text>
+  <text class="ink title" x="112" y="244">Hi, Michael</text>
+  <text class="muted small" x="112" y="274">ID ZD-0241 · Toyota Avanza 2020</text>
+  <rect x="512" y="203" width="40" height="40" rx="20" class="surface"/>
+  <text class="emoji" x="522" y="230" font-size="21">🌙</text>
+
+  <rect class="surface" x="112" y="306" width="400" height="132" rx="24"/>
+  <text class="muted tiny" x="140" y="344">DRIVE SCORE</text>
+  <text class="ink big" x="138" y="397">820</text>
+  <text class="muted small" x="252" y="390">24 trips</text>
+  <rect x="360" y="334" width="120" height="74" rx="20" class="blueBg"/>
+  <text class="emoji" x="383" y="376" font-size="33">🌤️</text>
+  <text class="ink body" x="429" y="368">29°</text>
+  <text class="blue tiny" x="429" y="392">aman</text>
+
+  <rect x="112" y="462" width="400" height="70" rx="22" fill="#178a52"/>
+  <text class="emoji" x="188" y="506" font-size="27">▶️</text>
+  <text x="228" y="505" fill="#ffffff" font-family="Inter, Segoe UI, Arial" font-size="23" font-weight="900">Start drive</text>
+
+  <g>
+    <rect class="surface" x="112" y="560" width="122" height="94" rx="20"/>
+    <circle cx="145" cy="594" r="22" class="blueBg"/>
+    <text class="emoji" x="132" y="603" font-size="24">🧠</text>
+    <text class="ink tiny" x="132" y="631">KSS</text>
+    <text class="muted tiny" x="132" y="650">Driver</text>
+
+    <rect class="surface" x="250" y="560" width="122" height="94" rx="20"/>
+    <circle cx="283" cy="594" r="22" class="amberBg"/>
+    <text class="emoji" x="270" y="603" font-size="24">🚗</text>
+    <text class="ink tiny" x="270" y="631">Vehicle</text>
+    <text class="muted tiny" x="270" y="650">Check</text>
+
+    <rect class="surface" x="388" y="560" width="122" height="94" rx="20"/>
+    <circle cx="421" cy="594" r="22" class="redBg"/>
+    <text class="emoji" x="408" y="603" font-size="24">🟢</text>
+    <text class="ink tiny" x="408" y="631">SOS</text>
+    <text class="muted tiny" x="408" y="650">WhatsApp</text>
+  </g>
+
+  <text class="ink body" x="112" y="700">Highway crash updates</text>
+  <text class="muted tiny" x="112" y="725">Pusiknas style · updated 12:00</text>
+  <rect x="452" y="692" width="60" height="32" rx="16" class="surface"/>
+  <text class="green tiny" x="471" y="714">↻</text>
+
+  <rect class="surface" x="112" y="744" width="122" height="70" rx="20"/>
+  <text class="red title" x="137" y="783">12</text>
+  <text class="muted tiny" x="137" y="805">kejadian</text>
+  <rect class="surface" x="250" y="744" width="122" height="70" rx="20"/>
+  <text class="amber title" x="276" y="783">18</text>
+  <text class="muted tiny" x="276" y="805">luka</text>
+  <rect class="surface" x="388" y="744" width="122" height="70" rx="20"/>
+  <text class="red title" x="424" y="783">1</text>
+  <text class="muted tiny" x="415" y="805">fatal</text>
+
+  <!-- Carousel cards -->
+  <g>
+    <rect class="surface" x="632" y="140" width="576" height="700" rx="42"/>
+    <text class="muted tiny" x="672" y="205">COMPONENT DETAIL</text>
+    <text class="ink title" x="672" y="246">Crash cards + vehicle carousel</text>
+    <text class="muted small" x="672" y="276">Semua kartu sama bentuknya, bisa geser horizontal.</text>
+
+    <rect class="surface" x="672" y="318" width="472" height="126" rx="24"/>
+    <rect x="700" y="346" width="56" height="56" rx="18" class="redBg"/>
+    <text class="emoji" x="713" y="383" font-size="28">⚠️</text>
+    <text class="red tiny" x="780" y="354">PUSIKNAS · HARI INI</text>
+    <text class="ink body" x="780" y="386">12 kecelakaan jalan tol</text>
+    <text class="muted tiny" x="780" y="414">18 luka · 1 fatal · data nasional</text>
+
+    <rect class="surface" x="672" y="464" width="472" height="126" rx="24"/>
+    <rect x="700" y="492" width="56" height="56" rx="18" class="amberBg"/>
+    <text class="emoji" x="713" y="529" font-size="28">🛣️</text>
+    <text class="amber tiny" x="780" y="500">RUAS TERPANTAU</text>
+    <text class="ink body" x="780" y="532">Jagorawi, Japek, Cipali</text>
+    <text class="muted tiny" x="780" y="560">Prioritas ekstra jaga jarak</text>
+
+    <rect class="surface" x="672" y="610" width="472" height="126" rx="24"/>
+    <rect x="700" y="638" width="56" height="56" rx="18" class="greenBg"/>
+    <text class="emoji" x="713" y="675" font-size="28">✅</text>
+    <text class="green tiny" x="780" y="646">DRIVING NOTE</text>
+    <text class="ink body" x="780" y="678">Jaga jarak 3 detik</text>
+    <text class="muted tiny" x="780" y="706">Tidak perlu headline panjang di luar box</text>
+
+    <circle cx="884" cy="774" r="5" fill="#167a4a"/>
+    <circle cx="904" cy="774" r="5" fill="#cbd5cf"/>
+    <circle cx="924" cy="774" r="5" fill="#cbd5cf"/>
+
+    <line class="line" x1="632" y1="800" x2="1208" y2="800"/>
+    <text class="ink body" x="672" y="838">Profile vehicle card</text>
+  </g>
+
+  <!-- Profile card sample floating -->
+  <g filter="url(#softShadow)">
+    <rect x="716" y="806" width="392" height="64" rx="24" fill="#ffffff" stroke="#dde4df"/>
+  </g>
+  <text class="ink small" x="744" y="846">Toyota Avanza 2020</text>
+  <text class="muted tiny" x="904" y="846">1/2</text>
+  <circle cx="946" cy="840" r="5" fill="#167a4a"/>
+  <circle cx="964" cy="840" r="5" fill="#cbd5cf"/>
+  <rect x="992" y="824" width="84" height="32" rx="16" class="greenBg"/>
+  <text class="green tiny" x="1013" y="845">Utama</text>
+</svg>

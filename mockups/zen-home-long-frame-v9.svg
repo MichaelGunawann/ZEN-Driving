@@ -1,0 +1,134 @@
+<svg width="980" height="1720" viewBox="0 0 980 1720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .page{fill:#edf2ef}.frame{fill:#f8faf8;stroke:#ccd8d1;stroke-width:2}.viewport{fill:none;stroke:#1a7f4f;stroke-width:3;stroke-dasharray:10 8}
+      .card{fill:#fff;stroke:#dde5df;stroke-width:1.4}.chip{fill:#eef5f1;stroke:#dce5df;stroke-width:1.2}
+      .nav{fill:#ffffff;stroke:#d9e4dd;stroke-width:1.2}.active{fill:#e7f4ec}.danger{fill:#fae6e5}.warn{fill:#f8efd9}.info{fill:#e4f2f7}.soft{fill:#f3f6f4}
+      .ink{fill:#17231d;font-family:Inter,SF Pro Display,Segoe UI,Arial,sans-serif;letter-spacing:0}.muted{fill:#66736d;font-family:Inter,SF Pro Display,Segoe UI,Arial,sans-serif;letter-spacing:0}
+      .green{fill:#167a4a}.red{fill:#c43b36}.amber{fill:#9a6114}.blue{fill:#256a8a}
+      .label{font-size:13px;font-weight:750}.small{font-size:16px;font-weight:760}.body{font-size:20px;font-weight:850}.title{font-size:28px;font-weight:900}.big{font-size:50px;font-weight:950}
+      .emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+    </style>
+  </defs>
+
+  <rect class="page" width="980" height="1720"/>
+  <text class="ink title" x="64" y="70">Home v9</text>
+  <text class="muted small" x="64" y="102">Menu cepat balik ke layar pertama. Data, berita, CTA, dan nav tetap kelihatan.</text>
+
+  <g filter="url(#shadow)"><rect class="frame" x="260" y="140" width="390" height="1500" rx="38"/></g>
+  <rect class="viewport" x="260" y="140" width="390" height="844" rx="38"/>
+  <line x1="220" y1="984" x2="706" y2="984" stroke="#1a7f4f" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <text class="green label" x="680" y="976">BATAS 1 LAYAR</text>
+
+  <rect x="415" y="162" width="80" height="7" rx="3.5" fill="#d3ddd7"/>
+
+  <!-- Header. Weather remains separate from score. -->
+  <text class="muted label" x="292" y="214">HOME</text>
+  <text class="ink title" x="292" y="250">Hi, Michael</text>
+  <text class="muted small" x="292" y="276">Toyota Avanza 2020</text>
+  <rect class="chip" x="292" y="298" width="176" height="36" rx="18"/>
+  <text class="emoji" x="310" y="322" font-size="17">&#x1F324;&#xFE0F;</text>
+  <text class="muted label" x="338" y="322">29&deg; Jakarta</text>
+  <rect class="card" x="570" y="216" width="42" height="42" rx="21"/>
+  <text class="emoji" x="581" y="243" font-size="20">&#x1F319;</text>
+
+  <!-- Compact score card, still its own section. -->
+  <rect class="card" x="292" y="354" width="326" height="100" rx="24"/>
+  <text class="muted label" x="320" y="386">DRIVE SCORE</text>
+  <text class="ink big" x="318" y="434">820</text>
+  <text class="muted small" x="468" y="411">24 trips</text>
+  <text class="muted label" x="468" y="434">avg 34 pts/trip</text>
+
+  <!-- Crash data first screen. -->
+  <text class="ink body" x="292" y="496">Kecelakaan tol</text>
+  <text class="muted label" x="292" y="517">Data kejadian + berita terbaru</text>
+  <text class="muted label" x="548" y="517">geser &#8594;</text>
+  <rect x="292" y="533" width="326" height="4" rx="2" fill="#d8e2dc"/>
+  <rect x="292" y="533" width="92" height="4" rx="2" fill="#1a7f4f"/>
+
+  <rect class="card" x="292" y="552" width="100" height="90" rx="20"/>
+  <rect class="danger" x="310" y="570" width="34" height="34" rx="12"/>
+  <text class="emoji" x="317" y="594" font-size="18">&#x26A0;&#xFE0F;</text>
+  <text class="red label" x="354" y="580">HARI INI</text>
+  <text class="ink body" x="354" y="610">12</text>
+  <text class="muted label" x="310" y="628">kejadian</text>
+
+  <rect class="card" x="405" y="552" width="100" height="90" rx="20"/>
+  <rect class="warn" x="423" y="570" width="34" height="34" rx="12"/>
+  <text class="emoji" x="430" y="594" font-size="18">&#x1F691;</text>
+  <text class="amber label" x="467" y="580">DAMPAK</text>
+  <text class="ink body" x="467" y="610">19</text>
+  <text class="muted label" x="423" y="628">korban</text>
+
+  <rect class="card" x="518" y="552" width="100" height="90" rx="20"/>
+  <rect class="info" x="536" y="570" width="34" height="34" rx="12"/>
+  <text class="emoji" x="543" y="594" font-size="18">&#x1F6E3;&#xFE0F;</text>
+  <text class="blue label" x="580" y="580">RAWAN</text>
+  <text class="ink label" x="536" y="612">Japek</text>
+  <text class="muted label" x="536" y="630">Cipali</text>
+
+  <!-- One news carousel only. -->
+  <text class="ink body" x="292" y="684">Berita tol</text>
+  <text class="muted label" x="548" y="684">geser &#8594;</text>
+  <rect class="card" x="292" y="700" width="286" height="82" rx="22"/>
+  <rect class="soft" x="314" y="719" width="40" height="40" rx="13"/>
+  <text class="emoji" x="323" y="747" font-size="21">&#x1F4F0;</text>
+  <text class="blue label" x="372" y="724">KOMPAS &middot; 2 JAM</text>
+  <text class="ink label" x="372" y="750">Kecelakaan beruntun di ruas tol...</text>
+  <text class="muted label" x="372" y="768">Card berita tunggal</text>
+
+  <rect class="card" x="594" y="700" width="286" height="82" rx="22" opacity=".9"/>
+  <text class="blue label" x="624" y="724">DETIK &middot; 4 JAM</text>
+  <text class="ink label" x="624" y="750">Truk terguling di tol...</text>
+  <text class="muted label" x="624" y="768">Slide berikutnya</text>
+
+  <!-- Quick menu returns to first screen. -->
+  <text class="ink body" x="292" y="822">Menu cepat</text>
+  <rect class="card" x="292" y="840" width="70" height="60" rx="18"/>
+  <text class="emoji" x="315" y="872" font-size="20">&#x1F634;</text>
+  <text class="muted label" x="306" y="891">Driver</text>
+  <rect class="card" x="377" y="840" width="70" height="60" rx="18"/>
+  <text class="emoji" x="400" y="872" font-size="20">&#x1F697;</text>
+  <text class="muted label" x="394" y="891">Mobil</text>
+  <rect class="card" x="462" y="840" width="70" height="60" rx="18"/>
+  <text class="emoji" x="485" y="872" font-size="20">&#x1F7E2;</text>
+  <text class="muted label" x="482" y="891">SOS</text>
+  <rect class="card" x="547" y="840" width="70" height="60" rx="18"/>
+  <text class="emoji" x="570" y="872" font-size="20">&#x2699;&#xFE0F;</text>
+  <text class="muted label" x="558" y="891">Set</text>
+
+  <!-- Sticky CTA and bottom navigation stay in thumb reach. -->
+  <g filter="url(#shadow)"><rect x="292" y="914" width="326" height="52" rx="19" fill="#178a52"/></g>
+  <text class="emoji" x="392" y="947" font-size="21">&#x25B6;&#xFE0F;</text>
+  <text x="428" y="948" fill="#fff" font-family="Inter,Segoe UI,Arial" font-size="20" font-weight="900">Start drive</text>
+
+  <g filter="url(#shadow)"><rect class="nav" x="286" y="1518" width="338" height="82" rx="28"/></g>
+  <rect class="active" x="304" y="1534" width="58" height="50" rx="18"/>
+  <text class="emoji" x="323" y="1566" font-size="21">&#x2302;&#xFE0F;</text>
+  <text class="emoji" x="397" y="1566" font-size="21">&#x1F5FA;&#xFE0F;</text>
+  <text class="emoji" x="472" y="1566" font-size="21">&#x1F6A8;</text>
+  <text class="emoji" x="548" y="1566" font-size="21">&#x1F464;</text>
+  <text class="muted label" x="386" y="1592">Drive</text>
+  <text class="muted label" x="454" y="1592">Test alarm</text>
+
+  <!-- Below first screen: secondary/detail content only. -->
+  <text class="ink body" x="292" y="1048">Detail lanjutan</text>
+  <rect class="card" x="292" y="1070" width="326" height="92" rx="24"/>
+  <text class="emoji" x="318" y="1125" font-size="27">&#x1F4CA;</text>
+  <text class="ink small" x="362" y="1108">Statistik mingguan</text>
+  <text class="muted label" x="362" y="1132">Laporan lengkap di bawah scroll</text>
+
+  <rect class="card" x="292" y="1180" width="326" height="92" rx="24"/>
+  <text class="emoji" x="318" y="1235" font-size="27">&#x1F9EA;</text>
+  <text class="ink small" x="362" y="1218">Testing alarm</text>
+  <text class="muted label" x="362" y="1242">Diakses dari nav: overspeed/aggressive/long drive</text>
+
+  <text class="muted label" x="64" y="220">Fix v9:</text>
+  <text class="muted label" x="64" y="246">- menu cepat ada di layar pertama</text>
+  <text class="muted label" x="64" y="272">- berita tidak dobel</text>
+  <text class="muted label" x="64" y="298">- alarm testing tetap lewat nav</text>
+  <text class="muted label" x="64" y="324">- Start drive tetap bawah/jempol</text>
+</svg>

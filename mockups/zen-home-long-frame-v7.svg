@@ -1,0 +1,108 @@
+<svg width="980" height="1720" viewBox="0 0 980 1720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .page{fill:#edf2ef}.frame{fill:#f8faf8;stroke:#ccd8d1;stroke-width:2}.viewport{fill:none;stroke:#1a7f4f;stroke-width:3;stroke-dasharray:10 8}
+      .card{fill:#fff;stroke:#dde5df;stroke-width:1.4}.chip{fill:#eef5f1;stroke:#dce5df;stroke-width:1.2}
+      .redBg{fill:#fae6e5}.amberBg{fill:#f8efd9}.blueBg{fill:#e4f2f7}
+      .ink{fill:#17231d;font-family:Inter,SF Pro Display,Segoe UI,Arial,sans-serif;letter-spacing:0}.muted{fill:#66736d;font-family:Inter,SF Pro Display,Segoe UI,Arial,sans-serif;letter-spacing:0}
+      .green{fill:#167a4a}.red{fill:#c43b36}.amber{fill:#9a6114}.blue{fill:#256a8a}
+      .label{font-size:14px;font-weight:750}.small{font-size:17px;font-weight:760}.body{font-size:21px;font-weight:850}.title{font-size:29px;font-weight:900}.big{font-size:60px;font-weight:950}
+      .emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+    </style>
+  </defs>
+
+  <rect class="page" width="980" height="1720"/>
+  <text class="ink title" x="64" y="70">Home v7</text>
+  <text class="muted small" x="64" y="102">Weather bukan card score, bukan row score. Weather cuma info kecil di header.</text>
+
+  <g filter="url(#shadow)"><rect class="frame" x="260" y="140" width="390" height="1500" rx="38"/></g>
+  <rect class="viewport" x="260" y="140" width="390" height="844" rx="38"/>
+  <line x1="220" y1="984" x2="706" y2="984" stroke="#1a7f4f" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <text class="green label" x="680" y="976">BATAS 1 LAYAR</text>
+
+  <rect x="415" y="162" width="80" height="7" rx="3.5" fill="#d3ddd7"/>
+
+  <!-- Header, weather as small info only -->
+  <text class="muted label" x="292" y="214">HOME</text>
+  <text class="ink title" x="292" y="252">Hi, Michael</text>
+  <text class="muted small" x="292" y="280">Toyota Avanza 2020</text>
+  <rect class="chip" x="292" y="304" width="180" height="38" rx="19"/>
+  <text class="emoji" x="310" y="329" font-size="18">🌤️</text>
+  <text class="muted label" x="338" y="328">29° Jakarta</text>
+  <rect class="card" x="570" y="218" width="42" height="42" rx="21"/>
+  <text class="emoji" x="580" y="245" font-size="21">🌙</text>
+
+  <!-- Score is its own large section, not same visual row as weather -->
+  <rect class="card" x="292" y="374" width="326" height="140" rx="26"/>
+  <text class="muted label" x="322" y="414">DRIVE SCORE</text>
+  <text class="ink big" x="320" y="482">820</text>
+  <text class="muted small" x="470" y="456">24 trips</text>
+  <text class="muted label" x="470" y="482">avg 34 pts/trip</text>
+
+  <!-- Crash info first screen -->
+  <text class="ink body" x="292" y="562">Kecelakaan tol</text>
+  <text class="muted label" x="292" y="584">Data harian + berita terbaru</text>
+  <rect x="292" y="602" width="326" height="4" rx="2" fill="#d8e2dc"/>
+  <rect x="292" y="602" width="88" height="4" rx="2" fill="#1a7f4f"/>
+  <text class="muted label" x="546" y="596">geser →</text>
+
+  <rect class="card" x="292" y="624" width="286" height="112" rx="22"/>
+  <rect class="redBg" x="314" y="647" width="48" height="48" rx="15"/>
+  <text class="emoji" x="325" y="680" font-size="25">⚠️</text>
+  <text class="red label" x="380" y="654">DATA HARI INI</text>
+  <text class="ink body" x="380" y="684">12 kejadian</text>
+  <text class="muted label" x="380" y="706">18 luka · 1 fatal</text>
+  <text class="muted label" x="380" y="724">Sumber: Polri</text>
+  <rect class="card" x="594" y="624" width="286" height="112" rx="22" opacity=".9"/>
+  <text class="amber label" x="626" y="666">RUAS RAWAN</text>
+  <text class="ink body" x="626" y="696">Japek · Cipali</text>
+  <text class="muted label" x="626" y="718">Prioritas jaga jarak</text>
+
+  <rect class="card" x="292" y="754" width="286" height="112" rx="22"/>
+  <rect class="amberBg" x="314" y="777" width="48" height="48" rx="15"/>
+  <text class="emoji" x="325" y="810" font-size="25">📰</text>
+  <text class="amber label" x="380" y="784">BERITA TERBARU</text>
+  <text class="ink label" x="380" y="811">Kecelakaan beruntun di ruas tol...</text>
+  <text class="muted label" x="380" y="836">Kompas · 2 jam lalu</text>
+  <text class="muted label" x="380" y="854">Tap untuk baca</text>
+  <rect class="card" x="594" y="754" width="286" height="112" rx="22" opacity=".9"/>
+  <text class="blue label" x="626" y="796">BERITA</text>
+  <text class="ink label" x="626" y="823">Truk terguling di tol...</text>
+  <text class="muted label" x="626" y="848">Detik · 4 jam lalu</text>
+
+  <!-- Sticky CTA -->
+  <g filter="url(#shadow)"><rect x="292" y="898" width="326" height="66" rx="23" fill="#178a52"/></g>
+  <text class="emoji" x="390" y="940" font-size="26">▶️</text>
+  <text x="430" y="940" fill="#fff" font-family="Inter,Segoe UI,Arial" font-size="22" font-weight="900">Start drive</text>
+
+  <!-- Menu below visible fold, not competing with crash -->
+  <text class="ink body" x="292" y="1048">Menu cepat</text>
+  <rect class="card" x="292" y="1070" width="154" height="82" rx="20"/>
+  <text class="emoji" x="318" y="1106" font-size="24">😴</text>
+  <text class="ink label" x="318" y="1132">Cek pengemudi</text>
+  <rect class="card" x="464" y="1070" width="154" height="82" rx="20"/>
+  <text class="emoji" x="490" y="1106" font-size="24">🚗</text>
+  <text class="ink label" x="490" y="1132">Cek kendaraan</text>
+  <rect class="card" x="292" y="1170" width="154" height="82" rx="20"/>
+  <text class="emoji" x="318" y="1206" font-size="24">🟢</text>
+  <text class="ink label" x="318" y="1232">SOS WhatsApp</text>
+  <rect class="card" x="464" y="1170" width="154" height="82" rx="20"/>
+  <text class="emoji" x="490" y="1206" font-size="24">🧪</text>
+  <text class="ink label" x="490" y="1232">Testing alarm</text>
+
+  <text class="ink body" x="292" y="1330">Testing alarm</text>
+  <text class="muted label" x="292" y="1354">Masuk dari nav/testing, bukan home utama.</text>
+  <rect class="card" x="292" y="1378" width="326" height="72" rx="24"/>
+  <text class="emoji" x="318" y="1423" font-size="25">⚡</text>
+  <text class="ink small" x="360" y="1410">Trigger overspeed</text>
+  <text class="muted label" x="360" y="1432">Simulasi alarm untuk testing</text>
+
+  <text class="muted label" x="64" y="220">Fix v7:</text>
+  <text class="muted label" x="64" y="246">• weather cuma chip header</text>
+  <text class="muted label" x="64" y="272">• score section sendiri</text>
+  <text class="muted label" x="64" y="298">• tidak berasa 1 row/card group</text>
+  <text class="muted label" x="64" y="324">• crash tetap layar pertama</text>
+</svg>

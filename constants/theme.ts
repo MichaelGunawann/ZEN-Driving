@@ -1,3 +1,5 @@
+//contants/theme.ts
+
 export const DarkColors = {
   primary: '#00E676',
   primaryDark: '#00C853',
@@ -7,8 +9,8 @@ export const DarkColors = {
   surfaceElevated: '#1E1E1E',
   border: '#2A2A2A',
   textPrimary: '#FFFFFF',
-  textSecondary: '#A0A0A0',
-  textMuted: '#606060',
+  textSecondary: '#D1D5DB',
+  textMuted: '#9CA3AF',
   textOnPrimary: '#0A0A0A',
   danger: '#FF4444',
   dangerLight: '#FF444422',
