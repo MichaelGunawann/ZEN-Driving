@@ -44,7 +44,7 @@
       ],
       "config": {
         "googleMaps": {
-          "apiKey": "AIzaSyAchrVFHqvQ31O_fymphUUM7D16mAIRjs4"
+          "apiKey": ""
         }
       },
       "permissions": [

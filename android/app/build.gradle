@@ -161,6 +161,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 17
         versionName "1.0.16"
+        manifestPlaceholders = [googleMapsApiKey: readSigningValue("GOOGLE_MAPS_API_KEY") ?: ""]
     }
     signingConfigs {
         debug {

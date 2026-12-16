@@ -7,8 +7,16 @@ node_modules/
 .gradle-install/
 .gradle-local-maven/
 .npm-codex-cache/
-android/
 ios/
+
+# Android native project: keep sources, skip local/build output
+android/build/
+android/app/build/
+android/.gradle/
+android/app/.cxx/
+android/build-logs/
+android/local.properties
+android/adb
 
 # Local browser profiles and machine-specific app data
 edgeprofile/
@@ -32,9 +40,19 @@ google-services.json
 android/app/google-services.json
 *.jks
 *.keystore
+# Public React Native debug key (password "android"), needed for debug builds
+!android/app/debug.keystore
 
 # Runtime logs
 crash_log.txt
 full_log.txt
 startup_log*.txt
 *.log
+
+# Local API keys
+.env
+.env.local
+
+#Documentation
+PROGRAM/
+

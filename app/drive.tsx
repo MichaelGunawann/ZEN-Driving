@@ -50,7 +50,7 @@ import {
 } from '../services/vehicleMaintenance';
 import { showRandomCachedNewsNotification } from '../services/newsNotifications';
 
-const GOOGLE_API_KEY      = 'AIzaSyAchrVFHqvQ31O_fymphUUM7D16mAIRjs4';
+const GOOGLE_API_KEY      = process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
 const REROUTE_THRESHOLD_M = 42;
 const REROUTE_DEBOUNCE_MS = 700;
 const REROUTE_MIN_INTERVAL_MS = 6000;
